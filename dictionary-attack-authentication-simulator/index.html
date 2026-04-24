@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dictionary Attack Authentication Simulator</title>
+    <link rel="stylesheet" href="./styles/main.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="hero">
+        <h1>Dictionary Attack Authentication Simulator</h1>
+        <p class="subtitle">
+          This interactive demo compares manual login attempts with an automated
+          dictionary attack, showing each credential guess and result in a live log.
+        </p>
+      </header>
+
+      <section class="panel">
+        <h2>🔐 Login Here!</h2>
+        <div class="form-grid">
+          <label for="username">Username</label>
+          <input id="username" type="text" placeholder="Enter username" />
+
+          <label for="password">Password</label>
+          <input id="password" type="password" placeholder="Enter password" />
+        </div>
+        <div class="action-row">
+          <button id="loginBtn" type="button">Login</button>
+          <button id="attackBtn" type="button">Start Dictionary Attack</button>
+        </div>
+        <p id="status" class="status">Awaiting login attempt...</p>
+      </section>
+
+      <section class="panel">
+        <h2>🛡️ Defense Control Panel</h2>
+        <div class="defense-grid">
+          <label class="inline-toggle" for="lockoutEnabled">
+            <input id="lockoutEnabled" type="checkbox" />
+            Enable lockout protection
+          </label>
+
+          <label for="lockoutThreshold">Lockout threshold (failed attempts)</label>
+          <input id="lockoutThreshold" type="number" min="1" max="20" value="5" />
+
+          <label for="baseDelayMs">Base delay per attempt (ms)</label>
+          <input id="baseDelayMs" type="number" min="0" max="5000" value="220" />
+        </div>
+      </section>
+
+      <section class="panel attack-panel" aria-labelledby="attack-panel-title">
+        <h2 id="attack-panel-title">⚔️ Attack panel</h2>
+        <p class="attack-panel-lead">
+          Live attack stats and the post-run report side by side—see how hard the simulation is
+          working and what it means once the run finishes.
+        </p>
+        <div class="attack-controls action-row" role="toolbar" aria-label="Attack run controls">
+          <button id="pauseAttackBtn" type="button" class="btn-secondary" disabled>
+            Pause
+          </button>
+          <button id="stopAttackBtn" type="button" class="btn-secondary" disabled>Stop</button>
+          <button id="resetSessionBtn" type="button" class="btn-secondary">Reset session</button>
+          <button id="clearLogBtn" type="button" class="btn-secondary">Clear log</button>
+        </div>
+        <div class="attack-panel-body">
+          <div class="attack-panel-col attack-panel-col--metrics">
+            <h3 class="attack-panel-subtitle">📊 Metrics</h3>
+            <div class="metrics-grid">
+              <article class="metric-card">
+                <p class="metric-label">Attempts</p>
+                <p id="metricAttempts" class="metric-value">0</p>
+              </article>
+              <article class="metric-card">
+                <p class="metric-label">Duration</p>
+                <p id="metricDuration" class="metric-value">0.0s</p>
+              </article>
+              <article class="metric-card">
+                <p class="metric-label">Attempts / Sec</p>
+                <p id="metricRate" class="metric-value">0.00</p>
+              </article>
+              <article class="metric-card">
+                <p class="metric-label">Last Outcome</p>
+                <p id="metricOutcome" class="metric-value">Idle</p>
+              </article>
+            </div>
+          </div>
+          <div class="attack-panel-col attack-panel-col--report">
+            <h3 class="attack-panel-subtitle">🧾 Post-attack report</h3>
+            <div id="report" class="report-box">
+              Run a dictionary attack to generate a report with findings and recommendations.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>📜 Live Logs</h2>
+        <div id="log" class="terminal-log" aria-live="polite"></div>
+      </section>
+    </main>
+    <div id="effectLayer" class="effect-layer" aria-hidden="true"></div>
+
+    <script type="module" src="./scripts/app.js"></script>
+  </body>
+</html>
